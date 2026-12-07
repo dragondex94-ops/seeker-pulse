@@ -19,6 +19,7 @@ import {
 } from '@solana/kit'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Client, createDefaultClient, SolanaCluster } from '@wallet-ui/react-native-kit'
+import { Base64 } from 'js-base64'
 import { createContext, PropsWithChildren, useContext, useMemo } from 'react'
 
 export interface SeekerWalletAccount {
@@ -33,6 +34,7 @@ export interface SeekerWalletContextValue {
   connect: () => Promise<SeekerWalletAccount>
   disconnect: () => Promise<void>
   identity: DappIdentity
+  sendRawTransaction: (base64Transaction: string) => Promise<string>
   sendTransactions: (instructions: Instruction[]) => Promise<string>
   signIn: (payload?: SeekerSignInPayload) => Promise<SeekerSignInResult>
   signMessages: (message: Uint8Array) => Promise<Uint8Array>
@@ -94,6 +96,12 @@ export function SeekerWalletProvider({
         await setAuthorization(null)
       },
       identity,
+      async sendRawTransaction(base64Transaction: string) {
+        connected()
+        const payload = Base64.toUint8Array(base64Transaction)
+        const [signature] = await (await seeker()).signAndSendTransactions([payload])
+        return getBase58Decoder().decode(signature)
+      },
       async sendTransactions(instructions) {
         const { address } = connected()
         const { value: latestBlockhash } = await client.rpc.getLatestBlockhash().send()
