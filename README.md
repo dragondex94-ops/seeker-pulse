@@ -29,11 +29,6 @@ Watch the live demo on Solana Seeker: https://youtu.be/jHC2npC_hLw
 
 ---
 
-## Screenshots
-> Add 3–4 screenshots from your Solana Seeker in a `/screenshots` folder (Pulse chart, Alerts push, Quick Swap + Seed Vault approval).
-
----
-
 ## Quick Start (Local Development)
 
 ```bash
