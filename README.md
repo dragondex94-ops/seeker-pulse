@@ -4,6 +4,9 @@
 
 Built for the **Long Tail Hackathon: Seeker Mobile Apps with CoinGecko Data**.
 
+## Demo Video
+Watch the live demo on Solana Seeker: https://youtu.be/jHC2npC_hLw
+
 ---
 
 ## Key Features
