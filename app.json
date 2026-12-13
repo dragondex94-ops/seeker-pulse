@@ -19,7 +19,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.seeker_pulse"
+      "package": "app.seekerclub.pulse"
     },
     "web": {
       "output": "static",
