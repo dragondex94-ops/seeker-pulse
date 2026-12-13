@@ -34,4 +34,5 @@ Watch the live demo on Solana Seeker: https://youtu.be/jHC2npC_hLw
 ```bash
 npm install
 npx tsc --noEmit
-npx eas-cli@latest build --platform android --profile preview
+npx eas-cli@latest build --platform android --profile production
+```
